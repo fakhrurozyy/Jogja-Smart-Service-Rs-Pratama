@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dummy Rekomendasi UI - JSS RS Pratama</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="phone">
+    <div class="status-bar">
+      <span>09:41</span>
+      <span>JSS</span>
+    </div>
+
+    <!-- HOME -->
+    <section class="screen active" id="home">
+      <header class="jss-header">
+        <div>
+          <p class="eyebrow">Jogja Smart Service</p>
+          <h1>Layanan Antrian RS Pratama</h1>
+          <p class="subtitle">Rekomendasi antarmuka berdasarkan hasil Heuristic Evaluation</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="notice blue">
+          <b>Catatan dummy</b>
+          <p>Prototype ini bukan membuat ulang JSS, tetapi menampilkan rancangan perbaikan UI dari temuan evaluator.</p>
+        </div>
+
+        <button class="menu-card" onclick="showScreen('dashboard')">
+          <div class="icon">🏥</div>
+          <div>
+            <h3>Tampilan RS Pratama menyatu dengan JSS</h3>
+            <p>Header, warna, kartu, dan navigasi dibuat konsisten seperti layanan dalam aplikasi JSS.</p>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('form')">
+          <div class="icon">📝</div>
+          <div>
+            <h3>Form Pasien Baru</h3>
+            <p>Validasi form, pesan error, loading saat simpan, dan penjelasan istilah RM.</p>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('doctors')">
+          <div class="icon">👨‍⚕️</div>
+          <div>
+            <h3>Jadwal Dokter Kartu</h3>
+            <p>Jadwal dokter ditampilkan dalam kartu agar lebih mudah dibaca.</p>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('booking')">
+          <div class="icon">🎫</div>
+          <div>
+            <h3>Kode Booking & Status Antrian</h3>
+            <p>Barcode diperbesar, status antrian real-time, dan riwayat reservasi disimpan.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD RS PRATAMA -->
+    <section class="screen" id="dashboard">
+      <header class="jss-header">
+        <button class="back" onclick="showScreen('home')">‹</button>
+        <div>
+          <p class="eyebrow">Jogja Smart Service</p>
+          <h1>RS Pratama</h1>
+          <p class="subtitle">Tampilan layanan dibuat tetap menyatu dengan identitas JSS</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="hospital-hero">
+          <div class="hospital-icon">🏥</div>
+          <div>
+            <h2>RS Pratama Kota Yogyakarta</h2>
+            <p>Reservasi antrian pasien baru, jadwal dokter, kode booking, dan riwayat reservasi.</p>
+          </div>
+        </div>
+
+        <div class="grid-menu">
+          <button onclick="showScreen('form')">
+            <span>📝</span>
+            <b>Daftar Pasien</b>
+          </button>
+          <button onclick="showScreen('doctors')">
+            <span>👨‍⚕️</span>
+            <b>Jadwal Dokter</b>
+          </button>
+          <button onclick="showScreen('booking')">
+            <span>🎫</span>
+            <b>Kode Booking</b>
+          </button>
+          <button onclick="showScreen('history')">
+            <span>📚</span>
+            <b>Riwayat</b>
+          </button>
+        </div>
+
+        <div class="notice yellow">
+          <b>Perbaikan yang ditampilkan</b>
+          <p>Tampilan RS Pratama tidak dibuat seperti web terpisah, tetapi seperti bagian dari JSS mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="screen" id="form">
+      <header class="jss-header">
+        <button class="back" onclick="showScreen('home')">‹</button>
+        <div>
+          <p class="eyebrow">RS Pratama</p>
+          <h1>Form Data Pasien Baru</h1>
+          <p class="subtitle">Validasi input, pesan error, loading, dan penjelasan istilah RM</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="notice orange">
+          <b>Dasar rekomendasi</b>
+          <p>Pengguna perlu mengetahui bagian input yang salah dan alasan kesalahannya secara langsung.</p>
+        </div>
+
+        <form class="form-card" onsubmit="savePatient(event)">
+          <label>
+            Nama Lengkap
+            <input id="nama" type="text" value="Budi Santoso" />
+            <small class="helper">Gunakan nama sesuai identitas pasien.</small>
+          </label>
+
+          <label>
+            Nomor Rekam Medis (RM)
+            <div class="inline-info">
+              <input id="rm" type="text" placeholder="Kosongkan jika pasien baru" />
+              <button type="button" onclick="toggleRmInfo()">?</button>
+            </div>
+            <small id="rmInfo" class="helper hidden">RM adalah Rekam Medis, yaitu nomor identitas pasien di rumah sakit. Jika belum pernah berobat, kolom ini dapat dikosongkan.</small>
+          </label>
+
+          <label>
+            Tanggal Lahir
+            <input id="tgl" type="date" value="2026-12-30" />
+            <small id="tglError" class="error">Tanggal lahir tidak boleh melebihi tanggal hari ini.</small>
+          </label>
+
+          <label>
+            Nomor WhatsApp
+            <input id="wa" type="text" value="08123" />
+            <small id="waError" class="error">Nomor WhatsApp tidak valid. Gunakan format nomor aktif, contoh: 081234567890.</small>
+          </label>
+
+          <label>
+            Alamat
+            <textarea id="alamat">Umbulharjo, Yogyakarta</textarea>
+          </label>
+
+          <button id="saveBtn" class="primary-btn" type="submit">
+            Simpan Data Pasien
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="screen" id="doctors">
+      <header class="jss-header">
+        <button class="back" onclick="showScreen('home')">‹</button>
+        <div>
+          <p class="eyebrow">RS Pratama</p>
+          <h1>Jadwal Dokter</h1>
+          <p class="subtitle">Jadwal ditampilkan dalam kartu agar mudah dipindai pengguna</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="doctor-card">
+          <div>
+            <h3>dr. Andi Pratama</h3>
+            <p>Poli Umum</p>
+          </div>
+          <div class="time-badge">08.00–10.00</div>
+        </div>
+
+        <div class="doctor-card">
+          <div>
+            <h3>drg. Sekar Ayu</h3>
+            <p>Poli Gigi</p>
+          </div>
+          <div class="time-badge">10.00–12.00</div>
+        </div>
+
+        <div class="doctor-card">
+          <div>
+            <h3>Bidan Rina</h3>
+            <p>KIA</p>
+          </div>
+          <div class="time-badge">08.00–11.00</div>
+        </div>
+
+        <div class="notice blue">
+          <b>Perbaikan</b>
+          <p>Format kartu membantu pengguna melihat nama dokter, poli, dan jam praktik tanpa membaca tabel panjang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="screen" id="booking">
+      <header class="jss-header">
+        <button class="back" onclick="showScreen('home')">‹</button>
+        <div>
+          <p class="eyebrow">RS Pratama</p>
+          <h1>Detail Reservasi</h1>
+          <p class="subtitle">Kode booking diperbesar dan status antrian ditampilkan real-time</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="success-card">
+          <div class="check">✓</div>
+          <h2>Reservasi Berhasil</h2>
+          <p>Kode Booking</p>
+          <strong>RSP-2026-0012</strong>
+        </div>
+
+        <div class="barcode-card">
+          <div class="barcode">▦</div>
+          <p>Tunjukkan barcode ini kepada petugas saat datang ke RS Pratama.</p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Ringkasan Kunjungan</h3>
+          <div><span>Nama Pasien</span><b>Budi Santoso</b></div>
+          <div><span>Poli</span><b>Poli Umum</b></div>
+          <div><span>Dokter</span><b>dr. Andi Pratama</b></div>
+          <div><span>Tanggal</span><b>29 Mei 2026</b></div>
+          <div><span>Jam</span><b>08.00–10.00</b></div>
+          <div><span>Nomor Antrian</span><b class="highlight">A-023</b></div>
+        </div>
+
+        <div class="queue-card">
+          <h3>Status Antrian Real-Time</h3>
+          <div class="queue-grid">
+            <div><span>Saat Ini</span><b id="currentQueue">A-015</b></div>
+            <div><span>Antrian Anda</span><b>A-023</b></div>
+            <div><span>Estimasi</span><b id="estimate">±30m</b></div>
+          </div>
+          <button class="secondary-btn" onclick="updateQueue()">Perbarui Status</button>
+        </div>
+
+        <button class="primary-btn" onclick="saveHistory()">Simpan ke Riwayat Reservasi</button>
+        <small id="historySaved" class="helper hidden">Riwayat reservasi berhasil disimpan di aplikasi.</small>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="screen" id="history">
+      <header class="jss-header">
+        <button class="back" onclick="showScreen('home')">‹</button>
+        <div>
+          <p class="eyebrow">RS Pratama</p>
+          <h1>Riwayat Reservasi</h1>
+          <p class="subtitle">Reservasi tersimpan agar pengguna dapat melihat kembali kode booking</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="history-card">
+          <div>
+            <h3>RSP-2026-0012</h3>
+            <p>Poli Umum • 29 Mei 2026 • A-023</p>
+          </div>
+          <button onclick="showScreen('booking')">Lihat</button>
+        </div>
+
+        <div class="history-card muted">
+          <div>
+            <h3>RSP-2026-0008</h3>
+            <p>Poli Gigi • 10 Mei 2026 • B-011</p>
+          </div>
+          <button>Lihat</button>
+        </div>
+
+        <div class="notice blue">
+          <b>Perbaikan</b>
+          <p>Riwayat reservasi membantu pengguna membuka kembali kode booking tanpa mengulang proses pendaftaran.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
